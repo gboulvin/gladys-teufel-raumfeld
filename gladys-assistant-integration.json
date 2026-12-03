@@ -3,147 +3,267 @@
   "type": "device",
   "name": "Teufel Raumfeld",
   "description": {
-    "en": "Enceintes Teufel multiroom",
-    "fr": "Intégration Teufel Raumfeld pour Gladys Assistant.",
-    "de": "Teufel Raumfeld-Integration für Gladys Assistant.",
-    "es": "Integración de Teufel Raumfeld para Gladys Assistant."
+    "en": "Control Teufel Raumfeld multiroom speakers on your local network",
+    "fr": "Pilotez vos enceintes multiroom Teufel Raumfeld sur votre réseau local",
+    "de": "Steuern Sie Ihre Teufel-Raumfeld-Multiroom-Lautsprecher im lokalen Netz",
+    "es": "Controle sus altavoces multiroom Teufel Raumfeld en su red local"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-teufel-raumfeld:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-teufel-raumfeld/main/cover.png",
   "categories": ["multimedia"],
-  "transports": ["local", "cloud"],
+  "transports": ["local"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
-      "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
       },
-      "links": [
-        {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
-        }
-      ]
+      "description": {
+        "en": "Give the local address of your Raumfeld host (the Connector, or the speaker acting as host). Each room becomes a music player in Gladys. Nothing leaves your network.",
+        "fr": "Indiquez l'adresse locale de votre hôte Raumfeld (le Connector, ou l'enceinte qui fait office d'hôte). Chaque pièce devient un lecteur de musique dans Gladys. Rien ne quitte votre réseau.",
+        "de": "Geben Sie die lokale Adresse Ihres Raumfeld-Hosts an (der Connector oder der Lautsprecher, der als Host dient). Jeder Raum wird in Gladys zu einem Musikplayer. Nichts verlässt Ihr Netzwerk.",
+        "es": "Indique la dirección local de su host Raumfeld (el Connector o el altavoz que actúa como host). Cada habitación se convierte en un reproductor de música en Gladys. Nada sale de su red."
+      }
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "host",
+      "type": "string",
+      "label": {
+        "en": "Raumfeld host address",
+        "fr": "Adresse de l'hôte Raumfeld",
+        "de": "Adresse des Raumfeld-Hosts",
+        "es": "Dirección del host Raumfeld"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
       "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+        "en": "IP address or name of the host on your network (port 47365 is used).",
+        "fr": "Adresse IP ou nom de l'hôte sur votre réseau (le port 47365 est utilisé).",
+        "de": "IP-Adresse oder Name des Hosts in Ihrem Netzwerk (Port 47365 wird verwendet).",
+        "es": "Dirección IP o nombre del host en su red (se usa el puerto 47365)."
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "placeholder": {
+        "en": "e.g. 192.168.1.20",
+        "fr": "ex. 192.168.1.20",
+        "de": "z. B. 192.168.1.20",
+        "es": "p. ej. 192.168.1.20"
+      },
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the rooms are read, in seconds (5 to 300).",
+        "fr": "Fréquence de lecture des pièces, en secondes (5 à 300).",
+        "de": "Wie oft die Räume gelesen werden, in Sekunden (5 bis 300).",
+        "es": "Con qué frecuencia se leen las habitaciones, en segundos (5 a 300)."
       },
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "default": 15,
+      "min": 5,
+      "max": 300
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
+      "timeout_seconds": 15
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "playback_state_changed",
+      "label": {
+        "en": "Playback state changed",
+        "fr": "État de lecture modifié",
+        "de": "Wiedergabestatus geändert",
+        "es": "Estado de reproducción cambiado"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A room started playing, was paused or stopped.",
+        "fr": "Une pièce a démarré la lecture, l'a mise en pause ou arrêtée.",
+        "de": "Ein Raum hat die Wiedergabe gestartet, pausiert oder gestoppt.",
+        "es": "Una habitación empezó a reproducir, se pausó o se detuvo."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Room",
+            "fr": "Pièce",
+            "de": "Raum",
+            "es": "Habitación"
+          },
+          "required": false
         },
         {
-          "key": "target",
+          "key": "state",
           "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "New state",
+            "fr": "Nouvel état",
+            "de": "Neuer Status",
+            "es": "Nuevo estado"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "playing",
+              "label": {
+                "en": "Playing",
+                "fr": "Lecture",
+                "de": "Wiedergabe",
+                "es": "Reproduciendo"
+              }
+            },
+            {
+              "value": "paused",
+              "label": {
+                "en": "Paused",
+                "fr": "En pause",
+                "de": "Pausiert",
+                "es": "En pausa"
+              }
+            },
+            {
+              "value": "idle",
+              "label": {
+                "en": "Stopped",
+                "fr": "Arrêtée",
+                "de": "Gestoppt",
+                "es": "Detenida"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "room",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Room",
+            "fr": "Pièce",
+            "de": "Raum",
+            "es": "Habitación"
+          }
+        },
+        {
+          "key": "state",
+          "type": "string",
+          "label": {
+            "en": "New state",
+            "fr": "Nouvel état",
+            "de": "Neuer Status",
+            "es": "Nuevo estado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "track_changed",
+      "label": {
+        "en": "Track changed",
+        "fr": "Morceau changé",
+        "de": "Titel gewechselt",
+        "es": "Pista cambiada"
+      },
+      "description": {
+        "en": "A room started a new track or radio programme.",
+        "fr": "Une pièce a démarré un nouveau morceau ou programme radio.",
+        "de": "Ein Raum hat einen neuen Titel oder ein neues Radioprogramm gestartet.",
+        "es": "Una habitación empezó una nueva pista o programa de radio."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Room",
+            "fr": "Pièce",
+            "de": "Raum",
+            "es": "Habitación"
+          },
+          "required": false
+        }
+      ],
+      "variables": [
+        {
+          "key": "room",
+          "type": "string",
+          "label": {
+            "en": "Room",
+            "fr": "Pièce",
+            "de": "Raum",
+            "es": "Habitación"
+          }
+        },
+        {
+          "key": "title",
+          "type": "string",
+          "label": {
+            "en": "Title",
+            "fr": "Titre",
+            "de": "Titel",
+            "es": "Título"
+          }
+        },
+        {
+          "key": "artist",
+          "type": "string",
+          "label": {
+            "en": "Artist",
+            "fr": "Artiste",
+            "de": "Künstler",
+            "es": "Artista"
+          }
+        },
+        {
+          "key": "album",
+          "type": "string",
+          "label": {
+            "en": "Album",
+            "fr": "Album",
+            "de": "Album",
+            "es": "Álbum"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
+      "key": "set_volume",
+      "label": {
+        "en": "Set the volume of a room",
+        "fr": "Régler le volume d'une pièce",
+        "de": "Lautstärke eines Raums einstellen",
+        "es": "Ajustar el volumen de una habitación"
+      },
       "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+        "en": "Set the volume of a room, from 0 to 100.",
+        "fr": "Règle le volume d'une pièce, de 0 à 100.",
+        "de": "Stellt die Lautstärke eines Raums von 0 bis 100 ein.",
+        "es": "Ajusta el volumen de una habitación, de 0 a 100."
       },
       "timeout_seconds": 15,
       "fields": [
@@ -151,28 +271,179 @@
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Room",
+            "fr": "Pièce",
+            "de": "Raum",
+            "es": "Habitación"
+          },
           "required": true
+        },
+        {
+          "key": "volume",
+          "type": "number",
+          "label": {
+            "en": "Volume",
+            "fr": "Volume",
+            "de": "Lautstärke",
+            "es": "Volumen"
+          },
+          "required": true,
+          "default": 20,
+          "min": 0,
+          "max": 100
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "volume",
+          "type": "number",
+          "label": {
+            "en": "Volume applied",
+            "fr": "Volume appliqué",
+            "de": "Eingestellte Lautstärke",
+            "es": "Volumen aplicado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "control_playback",
+      "label": {
+        "en": "Control the playback of a room",
+        "fr": "Contrôler la lecture d'une pièce",
+        "de": "Wiedergabe eines Raums steuern",
+        "es": "Controlar la reproducción de una habitación"
+      },
+      "description": {
+        "en": "Play, pause, or skip to the next or previous track.",
+        "fr": "Lecture, pause, morceau suivant ou précédent.",
+        "de": "Wiedergabe, Pause, nächster oder vorheriger Titel.",
+        "es": "Reproducir, pausar, pista siguiente o anterior."
+      },
+      "timeout_seconds": 15,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Room",
+            "fr": "Pièce",
+            "de": "Raum",
+            "es": "Habitación"
+          },
+          "required": true
+        },
+        {
+          "key": "command",
+          "type": "select",
+          "label": {
+            "en": "Command",
+            "fr": "Commande",
+            "de": "Befehl",
+            "es": "Comando"
+          },
+          "required": true,
+          "default": "pause",
+          "options": [
+            {
+              "value": "play",
+              "label": {
+                "en": "Play",
+                "fr": "Lecture",
+                "de": "Wiedergabe",
+                "es": "Reproducir"
+              }
+            },
+            {
+              "value": "pause",
+              "label": {
+                "en": "Pause",
+                "fr": "Pause",
+                "de": "Pause",
+                "es": "Pausar"
+              }
+            },
+            {
+              "value": "next",
+              "label": {
+                "en": "Next track",
+                "fr": "Morceau suivant",
+                "de": "Nächster Titel",
+                "es": "Pista siguiente"
+              }
+            },
+            {
+              "value": "previous",
+              "label": {
+                "en": "Previous track",
+                "fr": "Morceau précédent",
+                "de": "Vorheriger Titel",
+                "es": "Pista anterior"
+              }
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "key": "done",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Command sent",
+            "fr": "Commande envoyée",
+            "de": "Befehl gesendet",
+            "es": "Comando enviado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "pause_all",
+      "label": {
+        "en": "Pause every room",
+        "fr": "Mettre toutes les pièces en pause",
+        "de": "Alle Räume pausieren",
+        "es": "Pausar todas las habitaciones"
+      },
+      "description": {
+        "en": "Pause the music in all rooms at once.",
+        "fr": "Met la musique en pause dans toutes les pièces.",
+        "de": "Pausiert die Musik in allen Räumen gleichzeitig.",
+        "es": "Pausa la música en todas las habitaciones a la vez."
+      },
+      "timeout_seconds": 15,
+      "outputs": [
+        {
+          "key": "rooms",
+          "type": "number",
+          "label": {
+            "en": "Zones paused",
+            "fr": "Zones mises en pause",
+            "de": "Pausierte Zonen",
+            "es": "Zonas pausadas"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "rooms_overview",
+      "label": {
+        "en": "Raumfeld rooms",
+        "fr": "Pièces Raumfeld",
+        "de": "Raumfeld-Räume",
+        "es": "Habitaciones Raumfeld"
       },
-      "icon": "activity",
+      "description": {
+        "en": "What each room plays, with a button to pause everything.",
+        "fr": "Ce que joue chaque pièce, avec un bouton pour tout mettre en pause.",
+        "de": "Was jeder Raum spielt, mit einer Schaltfläche zum Pausieren aller Räume.",
+        "es": "Lo que reproduce cada habitación, con un botón para pausarlo todo."
+      },
+      "icon": "speaker",
       "action_timeout_seconds": 15
     }
   ]

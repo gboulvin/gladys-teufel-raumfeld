@@ -1,8 +1,6 @@
 # Teufel Raumfeld
 
-Enceintes Teufel multiroom
-
-_Intégration Teufel Raumfeld pour Gladys Assistant._
+Control Teufel Raumfeld multiroom speakers from Gladys, over the local network: one music player per room, scene triggers and actions, and a dashboard widget.
 
 An external integration for [Gladys Assistant](https://gladysassistant.com), built with the official SDK [`@gladysassistant/integration-sdk`](https://github.com/GladysAssistant/integration-sdk-js) (`^0.16.1`), from the [official JavaScript template](https://github.com/GladysAssistant/integration-template-js).
 
