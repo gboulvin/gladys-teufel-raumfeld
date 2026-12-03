@@ -1,6 +1,6 @@
 {
   "name": "gladys-teufel-raumfeld",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Teufel Raumfeld multiroom speakers for Gladys Assistant, over the local network.",
   "type": "module",

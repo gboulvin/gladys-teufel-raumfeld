@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-03
+
 ### Added
 
 - First version of the Teufel Raumfeld integration, created from the Gladys JavaScript template: one music player per Raumfeld room (volume, mute, playback state, previous/next, title, artist, album, artwork, duration, position), read from the local Raumfeld host.
@@ -24,4 +26,5 @@ the notes of the version's GitHub Release.
 
 - The template's demo devices, weather example, `identify` action and demo widget.
 
-[Unreleased]: https://github.com/gboulvin/gladys-teufel-raumfeld/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-teufel-raumfeld/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-teufel-raumfeld/releases/tag/v1.1.0
